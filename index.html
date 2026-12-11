@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Tail Radar — What survives on Solana, and what's rotating?</title>
+<meta name="description" content="Analytics dashboard + auto-generated weekly note on Solana's long tail: pool survival by age and DEX, narrative rotation, and tokenized stocks. Built with CoinGecko API data for the Long Tail hackathon.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">CoinGecko API × Superteam — Long Tail Hackathon · Analytics, Data &amp; Media</p>
+    <h1>Long Tail Radar</h1>
+    <p class="sub">What survives on Solana, and what's rotating?</p>
+    <p class="lede">
+      Solana launches thousands of pools. Most die quietly. This dashboard samples real
+      CoinGecko onchain data to measure <strong>pool survival by age and DEX</strong>,
+      tracks <strong>narrative rotation</strong> across categories, watches
+      <strong>tokenized stocks on Solana</strong> — and writes the weekly note for you.
+    </p>
+    <div class="modebar">
+      <span id="mode-badge" class="badge badge-snapshot">SNAPSHOT</span>
+      <span id="mode-detail" class="mode-detail">loading bundled snapshot…</span>
+    </div>
+    <div class="controls">
+      <button id="btn-live" type="button">Load live data (keyless)</button>
+      <label class="keybox">
+        <span>CoinGecko Analyst API key (optional)</span>
+        <input id="api-key" type="password" autocomplete="off" placeholder="CG-… (stored only in your browser)">
+      </label>
+      <button id="btn-key" type="button">Save key &amp; load live</button>
+      <span id="status" class="status" role="status"></span>
+    </div>
+    <p class="fineprint">
+      No key? The bundled snapshot below is real fetched data, labeled with its UTC timestamp.
+      Live mode calls the same public endpoints from your browser. With an Analyst key, the app
+      switches to the Pro API base and samples true age cohorts via megafilter
+      (pool_created_hour_min/max — verified, see README). Your key never leaves this browser
+      (localStorage only, never committed).
+    </p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kpis" id="kpis" aria-label="Key numbers"></section>
+
+  <section class="panel" id="panel-survival">
+    <h2>1 · Survival Index — how much of the long tail is still alive?</h2>
+    <p class="panel-lede">
+      A pool counts as <strong>alive</strong> if it still holds at least
+      <strong>$1,000 reserve</strong> and traded at least <strong>$100 in 24h</strong>.
+      Buckets are pool age at fetch time. Sample sizes (n) are shown — read them before the percentages.
+    </p>
+    <div class="grid2">
+      <div>
+        <h3>Alive share by pool age</h3>
+        <div id="chart-buckets"></div>
+      </div>
+      <div>
+        <h3>Alive share by DEX (sampled pools)</h3>
+        <div id="chart-dexes"></div>
+      </div>
+    </div>
+    <p class="caveat" id="survival-caveat"></p>
+  </section>
+
+  <section class="panel" id="panel-rotation">
+    <h2>2 · Narrative Rotation — where the market cap sits, and where it's moving</h2>
+    <p class="panel-lede">
+      Solana-relevant CoinGecko categories by market cap. Bar = share of the tracked set;
+      chip = 24h market-cap change as reported by CoinGecko.
+    </p>
+    <div id="chart-categories"></div>
+    <p class="caveat">
+      Category market caps are global (not Solana-only) and 24h changes can include category
+      reclassification by CoinGecko — treat very large jumps as data events first, rotations second.
+    </p>
+  </section>
+
+  <section class="panel" id="panel-stocks">
+    <h2>3 · Tokenized Stocks on Solana</h2>
+    <p class="panel-lede">
+      xStocks pools found on Solana via CoinGecko onchain search (TSLAx, NVDAx, AAPLx, SPYx):
+      reserve and 24h volume aggregated over the pools returned per ticker.
+    </p>
+    <div id="stocks-table"></div>
+  </section>
+
+  <section class="panel" id="panel-note">
+    <h2>4 · The Weekly Note — auto-generated from the same data</h2>
+    <p class="panel-lede">
+      A shareable data story, written by the dashboard from whatever dataset is loaded
+      (snapshot or live). Copy it, edit it, publish it.
+    </p>
+    <div class="note-actions">
+      <button id="btn-copy" type="button">Copy markdown</button>
+      <span id="copy-status" class="status"></span>
+    </div>
+    <pre id="weekly-note" class="note"></pre>
+  </section>
+
+  <footer class="footer">
+    <p>
+      Data: CoinGecko API — onchain pool data via GeckoTerminal-compatible endpoints
+      (<code>api.geckoterminal.com/api/v2</code>, keyless) and
+      <code>api.coingecko.com/api/v3/coins/categories</code>; with an Analyst key,
+      <code>pro-api.coingecko.com/api/v3</code>. Solana usage: every pool, DEX and
+      tokenized-stock figure above is Solana onchain data.
+    </p>
+    <p>
+      Honesty notes: snapshot data is real fetched data with its UTC timestamp shown above —
+      never mock data dressed as live. The bundled survival sample is a systematic megafilter
+      cohort sample (pages spread across each age window), not volume-ranked and not a census;
+      keyless live sampling is volume/activity-ranked (pagination capped at page 10), so its
+      survival rates are an upper bound. Built during the Long Tail hackathon, 1–15 Dec 2026.
+      Not financial advice.
+    </p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
